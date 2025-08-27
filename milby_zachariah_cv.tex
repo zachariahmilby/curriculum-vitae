@@ -1,0 +1,316 @@
+\documentclass[10pt]{article}
+\usepackage[right=1in, left=2.35in, top=1.125in, bottom=1.125in]{geometry}
+\usepackage{stix2, inconsolata}
+\usepackage[shortlabels]{enumitem}
+\usepackage{etaremune}
+\usepackage[hang,flushmargin,bottom]{footmisc}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% place sections in margins
+\usepackage{titlesec}
+	\titleformat{\section}[leftmargin]
+	{\normalfont
+	\sffamily\bfseries\filleft\footnotesize}
+	{}{0pt}{\color{\themecolor!80}\MakeLowercase}
+	\titlespacing{\section}
+	{6pc}{1.5em plus .1ex minus .2ex}{1pc}
+
+\makeatletter
+\newif\ifaftersec\aftersecfalse
+\newcommand\setsubskip{%
+    \global\aftersectrue
+    \everypar{%
+        \global\aftersecfalse
+        \if@noskipsec
+            \global\@noskipsecfalse
+            \clubpenalty\@M
+            \hskip-\parindent
+            \begingroup
+                \@svsechd\unskip{\hspace{\@tempskipb}}%
+            \endgroup
+        \else
+            \clubpenalty\@clubpenalty\everypar{}%
+        \fi}}
+\newcommand\subskip{%
+  \ifaftersec
+     \removelastskip%         EDIT 2
+     \vspace{-\baselineskip}% EDIT 2 ??????????????
+  \fi
+  \global\aftersecfalse}
+\titleformat{\section}[leftmargin]{\raggedright\scshape}{}{0pt}{}[\setsubskip]
+\titlespacing*{\section}{3cm}{2.5ex}{0.5cm}
+\titleformat{\subsection}{\subskip\bfseries}{}{0pt}{}[]
+\titlespacing*{\subsection}{0pt}{2ex}{1ex}
+\raggedbottom
+
+\newcommand\footnoteref[1]{\protected@xdef\@thefnmark{\ref{#1}}\@footnotemark}
+\newlength{\bibhang}
+\setlength{\bibhang}{1em}
+\newlength{\bibsep}
+ {\@listi \global\bibsep\itemsep \global\advance\bibsep by\parsep}
+\newlist{bibsection}{itemize}{3}
+\setlist[bibsection]{label=,leftmargin=\bibhang,%
+        itemindent=-\bibhang,
+        itemsep=\bibsep,parsep=\z@,partopsep=0pt,
+        topsep=0pt}
+\newlist{bibenum}{enumerate}{3}
+\setlist[bibenum]{label=[\arabic*],resume,%
+        itemindent=-\bibhang,
+        itemsep=\bibsep,parsep=\z@,partopsep=0pt,
+        topsep=0pt}
+\let\oldendbibenum\endbibenum
+\def\endbibenum{\oldendbibenum\vspace{-.6\baselineskip}}
+\let\oldendbibsection\endbibsection
+\def\endbibsection{\oldendbibsection\vspace{-.6\baselineskip}}
+\makeatother
+
+\makeatletter
+\renewcommand\footnoteref[1]{\protected@xdef\@thefnmark{\ref{#1}}\@footnotemark}
+\makeatother
+
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\rfoot{\small Milby, Zachariah --- p. \thepage/\pageref*{LastPage}}
+\cfoot{}
+\fancyhead[LCR]{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+
+\usepackage{url, microtype, graphicx}
+\usepackage[version=4]{mhchem}
+	
+% define custom colors
+\usepackage{xcolor}
+\definecolor{myred}{HTML}{D62728}
+\definecolor{myblue}{HTML}{0079C1}
+\definecolor{mydarkgrey}{HTML}{3F3F3F}
+
+% set theme color
+\def\themecolor{mydarkgrey}
+\def\bodycolor{mydarkgrey}
+
+% bold name for articles
+\def\articleme{\textbf{Z.~Milby}}
+\def\leadauthorme{\textbf{Milby,~Z.}}
+
+%% set hyperlink parameters
+\usepackage{hyperref}
+\hypersetup{colorlinks, allcolors=myblue}
+
+% for citing my papers
+\let\bibhang\relax
+\usepackage[bibstyle=mla, backend=biber, natbib=true, style=authoryear, minnames=5, maxbibnames=999, maxcitenames=5, uniquelist=minyear, eprint=false, dashed=false, giveninits=true]{biblatex}
+\DeclareNameAlias{author}{family-given/given-family}
+\addbibresource{publications.bib}
+\renewbibmacro{in:}{}
+\DeclareDelimFormat{finalnamedelim}{\addspace\bibstring{and}\space}
+\AtEveryCitekey{\clearfield{pages}\clearfield{eid}\clearfield{month}}
+\ExecuteBibliographyOptions{doi=false}
+\newbibmacro{string+doi}[1]{%
+  \iffieldundef{doi}{#1}{\href{http://dx.doi.org/\thefield{doi}}{#1}}}
+\DeclareFieldFormat{title}{\usebibmacro{string+doi}{\mkbibemph{#1}}}
+\DeclareFieldFormat[article]{title}{\usebibmacro{string+doi}{\mkbibquote{#1}}}
+\DeclareFieldFormat{journaltitle}{\mkbibemph{#1}\addcomma}
+
+\DeclareFieldFormat[article]{volume}{Vol.~#1\addperiod}
+\DeclareFieldFormat[article]{number}{No.~#1\addperiod}
+\renewbibmacro*{volume+number+eid}{%
+  \printfield{volume}%
+  \setunit{\addcomma\space}%<---- was \setunit*{\adddot}%
+  \printfield{number}%
+  \setunit{\addcomma\space}%
+  }
+  
+\renewbibmacro*{addendum+pubstate}{%
+  \printfield{addendum}%
+  \newunit\newblock
+  \iffieldequalstr{pubstate}{inpreparation}{}{\printfield{pubstate}\addperiod}}   % <-- NEW
+  
+ \DeclareLabeldate{%
+    \field{date}
+    \field{year}
+    \field{eventdate}
+    \field{origdate}
+    \field{urldate}
+    \field{pubstate}   % <-- NEW
+    \literal{nodate}
+}
+
+% for making my name bold
+\def\makenamesetup{%
+  \def\bibnamedelima{~}%
+  \def\bibnamedelimb{ }%
+  \def\bibnamedelimc{ }%
+  \def\bibnamedelimd{ }%
+  \def\bibnamedelimi{ }%
+  \def\bibinitperiod{.}%
+  \def\bibinitdelim{~}%
+  \def\bibinithyphendelim{.-}}    
+\newcommand*{\makename}[2]{\begingroup\makenamesetup\xdef#1{#2}\endgroup}
+\newcommand*{\boldname}[3]{%
+  \def\lastname{#1}%
+  \def\firstname{#2}%
+  \def\firstinit{#3}}
+\boldname{}{}{}
+\renewcommand{\mkbibnamegiven}[1]{%
+  \ifboolexpr{ ( test {\ifdefequal{\firstname}{\namepartgiven}} or test {\ifdefequal{\firstinit}{\namepartgiven}} ) and test {\ifdefequal{\lastname}{\namepartfamily}} }
+  {\mkbibbold{#1}}{#1}%
+}
+\renewcommand{\mkbibnamefamily}[1]{%
+  \ifboolexpr{ ( test {\ifdefequal{\firstname}{\namepartgiven}} or test {\ifdefequal{\firstinit}{\namepartgiven}} ) and test {\ifdefequal{\lastname}{\namepartfamily}} }
+  {\mkbibbold{#1}}{#1}%
+}
+\boldname{Milby}{Zachariah}{Z.}
+
+% ==================== %
+% document begins here %
+% ==================== %
+
+\begin{document}
+
+\begin{center}
+\vspace*{-5em}
+\hfill{\footnotesize Updated \today}\\[1em]
+\hspace*{-1.25in}{\normalfont\sc \Large Zachariah Milby}\\
+\hspace*{-1.25in} 1200 E California Blvd MC 150-21\\
+\hspace*{-1.25in} Pasadena CA 91125\\
+\hspace*{-1.25in} (970) 404-2211\\
+\hspace*{-1.25in}\texttt{zmilby@caltech.edu}\\
+\hspace*{-1.25in}\href{https://web.gps.caltech.edu/~zmilby/}{\url{https://web.gps.caltech.edu/~zmilby/}}
+\end{center}
+\vspace*{10pt}
+
+\section{Research Interests}
+I am a planetary scientist and astronomer researching planetary atmospheres and their interactions with charged particles and magnetic fields. My work to date has primarily involved observing and interpreting ultraviolet, visible and near-infrared spectra of aurora and airglow emissions. I have collected and analyzed data using the HIRES instrument at the W.~M. Keck Observatory on Maunakea, NIRSpec on the James Webb Space Telescope (JWST) and the IUVS instrument on NASA's MAVEN mission to Mars. I am also active in the development of open-source software utilities for data reduction and visualization.
+
+\section{Education}
+\textbf{California Institute of Technology}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+\item PhD, Planetary Science\hfill{expected Jun.~2026}
+\item MS, Planetary Science\hfill{Jun.~2023}
+\end{itemize}
+\medskip
+\textbf{University of Colorado}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+\item BA, Astronomy, \textit{summa cum laude}\hfill{May~2019}
+\item BA, Economics and Political Science, \textit{summa cum laude} with distinction\hfill{May~2013}
+\end{itemize}
+
+\section{Fellowships and Scholarships}
+\textbf{California Institute of Technology}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+    \item \textit{Caltech \textsuperscript{3}CPE Fellowship} (\$1200) \hfill{May~2022}
+	\item \textit{Caltech Institute Fellowship} (covering first year tuition, fees, stipend) \hfill{Sep.~2021}
+\end{itemize}
+\medskip
+\textbf{University of Colorado}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+    \item \textit{Charles A. Barth Memorial Scholarship} (\$1500) \hfill{Aug.~2018}
+	\item \textit{Susan E. Wesley Undergraduate Scholarship} (\$1500) \hfill{Mar.~2017}
+	\item \textit{Hazel G. Woodruff Memorial Scholarship in Arts and Sciences} (\$3000)\hfill{Aug.~2016}
+\end{itemize}
+
+\section{Grants}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+\vspace*{-12pt}
+	\item \textit{James Webb Space Telescope (JWST) Cycle 4} (\$110,475) \hfill{Mar.~2025}
+	\item \textit{NASA FINESST} (\$100,000) \hfill{Jul.~2024}
+\end{itemize}
+
+\section{Awards}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+\vspace*{-12pt}
+	\item \textit{Richard H.~Jahns Teaching Award, Caltech GPS Division} \hfill{Jun.~2025}
+    \item \textit{NASA Group Achievement Award} \hfill{Aug.~2018}
+\end{itemize}
+
+\section{Research Experience}
+\textbf{de Kleer Group} \\ \textit{Graduate Student/PhD Candidate} \hfill{Sep. 2021--present}
+\begin{itemize}[nosep, leftmargin=*]
+\item PhD research analyzing the visible and near-infrared auroral emissions of the Galilean satellites of Jupiter to learn about the composition of their atmospheres and surrounding space environment. Research advisor Katherine de Kleer.
+\end{itemize}
+\medskip
+\textbf{Laboratory for Atmospheric and Space Physics (LASP)} \\ 
+\textit{Professional Research Assistant}\hfill{May~2019--Aug.~2021}\\
+\textit{Undergraduate Research Assistant}\hfill{May~2016--May~2019}
+\begin{itemize}[nosep, leftmargin=*]
+    \item Began as an undergraduate student research assistant; hired to full-time professional research faculty position on May~13, 2019 with the MAVEN/IUVS science team. Analyzed ultraviolet spectra of airglow and auroral emissions from Mars's nightside atmosphere. Research advisor Nick Schneider.
+\end{itemize}
+
+\section{Publications}
+\begin{etaremune}[topsep=0pt, leftmargin=17pt] 
+\vspace*{-12pt}
+\input publications.tex
+\end{etaremune}
+
+\section{PI Telescope Programs\protect\footnote{\label{note1}W.~M. Keck Observatory programs through administrative PI Katherine de Kleer, California Institute of Technology.}}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-3pt]
+\vspace*{-12pt}
+\item \textit{James Webb Space Telescope}---1 NIRSpec program (9.5 spacecraft hours, Cycle 4)
+\item \textit{W.~M. Keck Observatory}, Maunakea HI---4 HIRES programs (6 half nights, 3 quarter nights)
+\end{itemize}
+
+\section{Seminars}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+\vspace*{-12pt}
+\item \textit{Space Physics Seminar} (invited), UCLA \hfill{Oct.~2025}
+\item \textit{DIX Planetary Science Seminar}, Caltech \hfill{Apr.~2025}
+\item \textit{DIX Planetary Science Seminar}, Caltech \hfill{May~2024}
+\item \textit{DIX Planetary Science Seminar}, Caltech \hfill{May~2023}
+\end{itemize}
+
+\section{Presentations}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+\vspace*{-12pt}
+\input presentations.tex
+\end{itemize}
+
+\section{Workshops}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+\vspace*{-12pt}
+\item \textit{``Mass Loss from Io's Unique Atmosphere''}, ISSI, Bern, Switzerland \hfill{Sep.~2023}
+\item \textit{JWST Solar System Team ERS Data Reduction Workshop}, Meudon, France \hfill{Oct.~2022}
+\end{itemize}
+
+\section{Publicity}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+\vspace*{-12pt}
+\item \textit{``Scientists view Ganymede's aurorae dancing during eclipse''} by Theo Nicitopoulos, published August 30, 2024 on Astronomy.com
+\item \textit{``New Auroras Found Glowing in the Skies of Jupiter's Moons''} by Robin George Andrews, published February 16, 2023 in the New York Times
+\item \textit{``NASA's MAVEN Observes Martian Night Sky Pulsing in Ultraviolet Light''}, NASA press release, August 6, 2020; simultaneously released by University of Colorado Boulder
+\end{itemize}
+
+\section{Teaching Experience}
+\textbf{California Institute of Technology}\\ 
+\textit{Teaching Assistant (TA)} \hfill{Spring Quarters 2023, 2024, 2025}
+\begin{itemize}[nosep, leftmargin=*]
+    \item Graduate teaching assistant for the combined undergraduate/graduate course Ay/Ge~107: Introduction to Astronomical Observation. Included assisting students during in-person observing at Palomar Observatory using optical and near-infrared imagers and spectrographs. Won GPS division award for best TA during the 2024-2025 academic year.
+\end{itemize}
+\medskip
+\textbf{University of Colorado}\\ 
+\textit{Learning Assistant (LA)} \hfill{Spring Semester 2016}
+\begin{itemize}[nosep, leftmargin=*]
+    \item Undergraduate teaching assistant for lecture and two laboratory sections of ASTR~1010: Introductory Astronomy 1 (The Solar System) for non-science majors.
+\end{itemize}
+
+\section{Software Proficiencies}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+\vspace*{-12pt}
+\item \textit{Computer operating systems:} macOS, Linux, Windows
+\item \textit{Programming languages:} Python, IDL, \LaTeX
+\item \textit{Ephemerides:} SPICE
+\item \textit{Graphics:} Adobe Illustrator
+\end{itemize}
+
+\section{Professional Society Memberships}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
+\vspace*{-12pt}
+\item \textit{American Geophysical Union} \hfill Jan.~2019--Present
+\item \textit{American Astronomical Society} \hfill Jul.~2017--Present
+\item \textit{The Planetary Society} \hfill{Dec.~2014--Present}
+\end{itemize}
+
+\end{document}
