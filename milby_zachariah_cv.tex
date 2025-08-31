@@ -96,27 +96,24 @@
 \def\articleme{\textbf{Z.~Milby}}
 \def\leadauthorme{\textbf{Milby,~Z.}}
 
-%% set hyperlink parameters
+% set hyperlink parameters
 \usepackage{hyperref}
 \hypersetup{colorlinks, allcolors=myblue}
 
-% for citing my papers
+% ======================= %
+% publications list stuff %
+% ======================= %
+
 \let\bibhang\relax
-\usepackage[bibstyle=mla, backend=biber, natbib=true, style=authoryear, minnames=5, maxbibnames=999, maxcitenames=5, uniquelist=minyear, eprint=false, dashed=false, giveninits=true]{biblatex}
-\DeclareNameAlias{author}{family-given/given-family}
+\usepackage[style=publist, backend=biber, natbib=true, hlyear=false, linktitles=doi, plauthorhandling=highlight, minnames=1, maxnames=5, giveninits=true, nameorder=given-family, eprint=false, dashed=false, plnumbering=local-descending, doi=false, labeldateparts=false]{biblatex}
+\plauthorname{Milby}
 \addbibresource{publications.bib}
 \renewbibmacro{in:}{}
-\DeclareDelimFormat{finalnamedelim}{\addspace\bibstring{and}\space}
-\AtEveryCitekey{\clearfield{pages}\clearfield{eid}\clearfield{month}}
-\ExecuteBibliographyOptions{doi=false}
-\newbibmacro{string+doi}[1]{%
-  \iffieldundef{doi}{#1}{\href{http://dx.doi.org/\thefield{doi}}{#1}}}
-\DeclareFieldFormat{title}{\usebibmacro{string+doi}{\mkbibemph{#1}}}
-\DeclareFieldFormat[article]{title}{\usebibmacro{string+doi}{\mkbibquote{#1}}}
+\AtEveryBibitem{\clearfield{pages}\clearfield{eid}\clearfield{month}}
 \DeclareFieldFormat{journaltitle}{\mkbibemph{#1}\addcomma}
 
-\DeclareFieldFormat[article]{volume}{Vol.~#1\addperiod}
-\DeclareFieldFormat[article]{number}{No.~#1\addperiod}
+\DeclareFieldFormat[article]{volume}{Vol.~#1}
+\DeclareFieldFormat[article]{number}{No.~#1}
 \renewbibmacro*{volume+number+eid}{%
   \printfield{volume}%
   \setunit{\addcomma\space}%<---- was \setunit*{\adddot}%
@@ -124,6 +121,8 @@
   \setunit{\addcomma\space}%
   }
   
+\renewcommand*\plnameomission{\bibellipsis\addcomma\addspace}
+ 
 \renewbibmacro*{addendum+pubstate}{%
   \printfield{addendum}%
   \newunit\newblock
@@ -139,31 +138,10 @@
     \literal{nodate}
 }
 
-% for making my name bold
-\def\makenamesetup{%
-  \def\bibnamedelima{~}%
-  \def\bibnamedelimb{ }%
-  \def\bibnamedelimc{ }%
-  \def\bibnamedelimd{ }%
-  \def\bibnamedelimi{ }%
-  \def\bibinitperiod{.}%
-  \def\bibinitdelim{~}%
-  \def\bibinithyphendelim{.-}}    
-\newcommand*{\makename}[2]{\begingroup\makenamesetup\xdef#1{#2}\endgroup}
-\newcommand*{\boldname}[3]{%
-  \def\lastname{#1}%
-  \def\firstname{#2}%
-  \def\firstinit{#3}}
-\boldname{}{}{}
-\renewcommand{\mkbibnamegiven}[1]{%
-  \ifboolexpr{ ( test {\ifdefequal{\firstname}{\namepartgiven}} or test {\ifdefequal{\firstinit}{\namepartgiven}} ) and test {\ifdefequal{\lastname}{\namepartfamily}} }
-  {\mkbibbold{#1}}{#1}%
-}
-\renewcommand{\mkbibnamefamily}[1]{%
-  \ifboolexpr{ ( test {\ifdefequal{\firstname}{\namepartgiven}} or test {\ifdefequal{\firstinit}{\namepartgiven}} ) and test {\ifdefequal{\lastname}{\namepartfamily}} }
-  {\mkbibbold{#1}}{#1}%
-}
-\boldname{Milby}{Zachariah}{Z.}
+\defbibenvironment{bibliography}%
+  {\begin{etaremune}[topsep=0pt, leftmargin=17pt]\vspace*{-12pt}}% bibliography environment start
+  {\end{etaremune}}% bibliography environment end
+  {\item}% per-item
 
 % ==================== %
 % document begins here %
@@ -177,14 +155,13 @@
 \hspace*{-1.25in}{\normalfont\sc \Large Zachariah Milby}\\
 \hspace*{-1.25in} 1200 E California Blvd MC 150-21\\
 \hspace*{-1.25in} Pasadena CA 91125\\
-\hspace*{-1.25in} (970) 404-2211\\
 \hspace*{-1.25in}\texttt{zmilby@caltech.edu}\\
 \hspace*{-1.25in}\href{https://web.gps.caltech.edu/~zmilby/}{\url{https://web.gps.caltech.edu/~zmilby/}}
 \end{center}
 \vspace*{10pt}
 
 \section{Research Interests}
-I am a planetary scientist and astronomer researching planetary atmospheres and their interactions with charged particles and magnetic fields. My work to date has primarily involved observing and interpreting ultraviolet, visible and near-infrared spectra of aurora and airglow emissions. I have collected and analyzed data using the HIRES instrument at the W.~M. Keck Observatory on Maunakea, NIRSpec on the James Webb Space Telescope (JWST) and the IUVS instrument on NASA's MAVEN mission to Mars. I am also active in the development of open-source software utilities for data reduction and visualization.
+I am a planetary scientist and astronomer researching planetary atmospheres and their interactions with charged particles and magnetic fields. My work to date has primarily involved observing and interpreting ultraviolet, visible and near-infrared spectra of auroral and airglow emissions on Mars and the Galilean satellites of Jupiter. I have collected and analyzed data using the HIRES instrument at the W.~M. Keck Observatory on Maunakea, NIRSpec on the James Webb Space Telescope (JWST) and the IUVS instrument on NASA's MAVEN mission to Mars. I am also active in the development of open-source software utilities for data reduction and visualization.
 
 \section{Education}
 \textbf{California Institute of Technology}
@@ -241,10 +218,18 @@ I am a planetary scientist and astronomer researching planetary atmospheres and 
 \end{itemize}
 
 \section{Publications}
-\begin{etaremune}[topsep=0pt, leftmargin=17pt] 
+%\begin{etaremune}[topsep=0pt, leftmargin=17pt] 
+%\vspace*{-12pt}
+%\input publications.tex
+%\end{etaremune}
+\nocite{*}
+\printbibliography[heading=none]
+
+\section{Peer Review}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
 \vspace*{-12pt}
-\input publications.tex
-\end{etaremune}
+\item \textit{Astronomy \& Astrophysics}: 1 manuscript
+\end{itemize}
 
 \section{PI Telescope Programs\protect\footnote{\label{note1}W.~M. Keck Observatory programs through administrative PI Katherine de Kleer, California Institute of Technology.}}
 \begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-3pt]
@@ -300,7 +285,7 @@ I am a planetary scientist and astronomer researching planetary atmospheres and 
 \begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
 \vspace*{-12pt}
 \item \textit{Computer operating systems:} macOS, Linux, Windows
-\item \textit{Programming languages:} Python, IDL, \LaTeX
+\item \textit{Programming languages:} Python, \LaTeX, IDL (reluctantly)
 \item \textit{Ephemerides:} SPICE
 \item \textit{Graphics:} Adobe Illustrator
 \end{itemize}
