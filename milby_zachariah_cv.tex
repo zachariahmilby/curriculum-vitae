@@ -2,7 +2,7 @@
 \usepackage[right=1in, left=2.35in, top=1.125in, bottom=1.125in]{geometry}
 \usepackage{stix2, inconsolata}
 \usepackage[shortlabels]{enumitem}
-\usepackage{etaremune}
+\usepackage{etaremune,tabularx,xltabular}
 \usepackage[hang,flushmargin,bottom]{footmisc}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -78,6 +78,14 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
+% degree info environment
+\newenvironment{degreeinfo}{%
+%  \hspace*{-2.5ex}%
+  \small\tabularx{\dimexpr\linewidth-\tabcolsep-1pt+2ex\relax}{l@{}X}%
+}{%
+  \endtabularx
+}
+
 
 \usepackage{url, microtype, graphicx}
 \usepackage[version=4]{mhchem}
@@ -100,6 +108,18 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks, allcolors=myblue}
 
+% for different font sizes in table rows
+\makeatletter
+\g@addto@macro{\endtabular}{\gdef\rowfonttype{}}% Clear row font
+\makeatother
+\newcommand{\rowfonttype}{}% Current row font
+\newcommand{\rowfont}[1]{% Set current row font
+   \noalign{\gdef\rowfonttype{#1}}}%
+\newcolumntype{L}{>{\hangindent=17pt}X}
+
+% convenience function for talks/posters
+\newcommand\presentation[3]{\textit{#1} \newline {\hspace{17pt}\small #3\par} & #2}
+
 % ======================= %
 % publications list stuff %
 % ======================= %
@@ -111,7 +131,6 @@
 \renewbibmacro{in:}{}
 \AtEveryBibitem{\clearfield{pages}\clearfield{eid}\clearfield{month}}
 \DeclareFieldFormat{journaltitle}{\mkbibemph{#1}\addcomma}
-
 \DeclareFieldFormat[article]{volume}{Vol.~#1}
 \DeclareFieldFormat[article]{number}{No.~#1}
 \renewbibmacro*{volume+number+eid}{%
@@ -121,7 +140,7 @@
   \setunit{\addcomma\space}%
   }
   
-\renewcommand*\plnameomission{\bibellipsis\addcomma\addspace}
+\renewcommand*{\andothersdelim}{\addcomma\addspace}
  
 \renewbibmacro*{addendum+pubstate}{%
   \printfield{addendum}%
@@ -153,7 +172,8 @@
 \vspace*{-5em}
 \hfill{\footnotesize Updated \today}\\[1em]
 \hspace*{-1.25in}{\normalfont\sc \Large Zachariah Milby}\\
-\hspace*{-1.25in} 1200 E California Blvd MC 150-21\\
+\hspace*{-1.25in} 1200 E California Blvd\\
+\hspace*{-1.25in}  MC 150-21\\
 \hspace*{-1.25in} Pasadena CA 91125\\
 \hspace*{-1.25in}\texttt{zmilby@caltech.edu}\\
 \hspace*{-1.25in}\href{https://web.gps.caltech.edu/~zmilby/}{\url{https://web.gps.caltech.edu/~zmilby/}}
@@ -161,67 +181,94 @@
 \vspace*{10pt}
 
 \section{Research Interests}
-I am a planetary scientist and astronomer researching planetary atmospheres and their interactions with charged particles and magnetic fields. My work to date has primarily involved observing and interpreting ultraviolet, visible and near-infrared spectra of auroral and airglow emissions on Mars and the Galilean satellites of Jupiter. I have collected and analyzed data using the HIRES instrument at the W.~M. Keck Observatory on Maunakea, NIRSpec on the James Webb Space Telescope (JWST) and the IUVS instrument on NASA's MAVEN mission to Mars. I am also active in the development of open-source software utilities for data reduction and visualization.
+My research focuses on planetary atmospheres and their interactions with charged particles and magnetic fields. I have collected and analyzed visible and near-infrared wavelength spectra of Jupiter's Galilean satellites to understand how their atmospheres interact with the ambient plasma environment and how they respond to the eclipse phase of their orbits when they pass into Jupiter's shadow. I have also analyzed a large, multi-year collection of ultraviolet spectra to understand upper atmosphere circulation patterns on Mars through the production of nitric oxide nightglow. I am actively developing and refining Python-based software utilities for visualization and presentation of data, including observation planning and geometry utilizing SPICE.
 
 \section{Education}
-\textbf{California Institute of Technology}
+\textbf{California Institute of Technology (Caltech)}
 \begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
-\item PhD, Planetary Science\hfill{expected Jun.~2026}
+\item PhD, Planetary Science\hfill{Jun.~2026}
+\begin{degreeinfo}
+Thesis: & ``The Optical Aurora of Jupiter's Galilean Satellites; or, What They Do in the Shadows''\\
+Advisor: & \phantom{``}Katherine de Kleer, Professor of Planetary Science and Astronomy
+\end{degreeinfo}
 \item MS, Planetary Science\hfill{Jun.~2023}
 \end{itemize}
 \medskip
-\textbf{University of Colorado}
+\textbf{University of Colorado Boulder}
 \begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
 \item BA, Astronomy, \textit{summa cum laude}\hfill{May~2019}
+\begin{degreeinfo}
+Thesis: & ``Vertical Variability in the Structure of the Martian Nitric Oxide Nightglow Layer''\\
+Advisor: & \phantom{``}Nick Schneider, Professor, Department of Astrophysical and Planetary Sciences
+\end{degreeinfo}
 \item BA, Economics and Political Science, \textit{summa cum laude} with distinction\hfill{May~2013}
+\begin{degreeinfo}
+Thesis: & ``Voter Specialization in Local Elections''\\
+Advisor: & \phantom{``}Ken Bickers, Professor, Department of Political Science
+\end{degreeinfo}
+\end{itemize}
+
+\section{Research Experience}
+\textbf{de Kleer Research Group, Caltech} \\ 
+\textit{Postdoctoral Scholar Research Associate in Planetary Science} \hfill{Jul.~2026--Jun.~2027}
+\begin{itemize}[nosep, leftmargin=21pt]\small
+\item Postdoc research project. Analyzing JWST/NIRSpec observations of Io's sulfur aurora in eclipse to understand electron precipitation into Io's atmosphere and production of low-energy auroral emission. Research advised by Katherine de Kleer.
+\end{itemize}
+\textit{Graduate Student/PhD Candidate} \hfill{Sep.~2021--Jun.~2026}
+\begin{itemize}[nosep, leftmargin=21pt]\small
+\item PhD research project. Analyzed the visible and near-infrared auroral emissions of the Galilean satellites of Jupiter to learn about the composition and variability of their atmospheres in eclipse and how they interacted with the surrounding space environment. Research advised by Katherine de Kleer.
+\end{itemize}
+\medskip
+\textbf{Laboratory for Atmospheric and Space Physics (LASP)} \\ 
+\textit{Professional Research Assistant}\hfill{May~2019--Aug.~2021}\\
+\textit{Undergraduate Research Assistant}\hfill{May~2016--May~2019}
+\begin{itemize}[nosep, leftmargin=21pt]\small
+    \item Began as an undergraduate student research assistant; hired to full-time professional research faculty position on May~13, 2019 with the Mars Atmosphere and Volatile Evolution (MAVEN) Imaging Ultraviolet Spectrograph (IUVS) science team.
+    \item Analyzed ultraviolet spectra of airglow and auroral emissions from Mars's nightside atmosphere to understand upper atmosphere circulation and charged particle precipitation. Research advised by Nick Schneider.
 \end{itemize}
 
 \section{Fellowships and Scholarships}
 \textbf{California Institute of Technology}
 \begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
-    \item \textit{Caltech \textsuperscript{3}CPE Fellowship} (\$1200) \hfill{May~2022}
+    \item \textit{Caltech Center for Comparative Planetary Evolution (\,\textsuperscript{3}CPE) Fellowship} (\$1200) \hfill{May~2022}
 	\item \textit{Caltech Institute Fellowship} (covering first year tuition, fees, stipend) \hfill{Sep.~2021}
 \end{itemize}
 \medskip
-\textbf{University of Colorado}
+
+\clearpage  % added 2026-05-15
+\textbf{University of Colorado Boulder}
 \begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
     \item \textit{Charles A. Barth Memorial Scholarship} (\$1500) \hfill{Aug.~2018}
 	\item \textit{Susan E. Wesley Undergraduate Scholarship} (\$1500) \hfill{Mar.~2017}
-	\item \textit{Hazel G. Woodruff Memorial Scholarship in Arts and Sciences} (\$3000)\hfill{Aug.~2016}
+	\item \textit{Hazel G. Woodruff Memorial Scholarship in Arts and Sciences} (\$3000) \hfill{Aug.~2016}
 \end{itemize}
 
 \section{Grants}
 \begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
 \vspace*{-12pt}
-	\item \textit{James Webb Space Telescope (JWST) Cycle 4} (\$110,475) \hfill{Mar.~2025}
-	\item \textit{NASA FINESST} (\$100,000) \hfill{Jul.~2024}
+	\item \textit{Space Telescope Science Institute (STScI)} (\$110,475) \hfill{Mar.~2025}
+	\item \textit{NASA Future Investigators in NASA Earth and Space Science and Technology} \hfill{Jul.~2024}\\ (\textit{FINESST}) (\$100,000)
 \end{itemize}
 
 \section{Awards}
 \begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
 \vspace*{-12pt}
 	\item \textit{Richard H.~Jahns Teaching Award, Caltech GPS Division} \hfill{Jun.~2025}
-    \item \textit{NASA Group Achievement Award} \hfill{Aug.~2018}
+	\item \textit{Keck Institute for Space Science (KISS) Affiliate} \hfill{Jan.~2024}
+    \item \textit{NASA Group Achievement Award} presented to the MAVEN team \hfill{Aug.~2018}
 \end{itemize}
 
-\section{Research Experience}
-\textbf{de Kleer Group} \\ \textit{Graduate Student/PhD Candidate} \hfill{Sep. 2021--present}
-\begin{itemize}[nosep, leftmargin=*]
-\item PhD research analyzing the visible and near-infrared auroral emissions of the Galilean satellites of Jupiter to learn about the composition of their atmospheres and surrounding space environment. Research advisor Katherine de Kleer.
-\end{itemize}
-\medskip
-\textbf{Laboratory for Atmospheric and Space Physics (LASP)} \\ 
-\textit{Professional Research Assistant}\hfill{May~2019--Aug.~2021}\\
-\textit{Undergraduate Research Assistant}\hfill{May~2016--May~2019}
-\begin{itemize}[nosep, leftmargin=*]
-    \item Began as an undergraduate student research assistant; hired to full-time professional research faculty position on May~13, 2019 with the MAVEN/IUVS science team. Analyzed ultraviolet spectra of airglow and auroral emissions from Mars's nightside atmosphere. Research advisor Nick Schneider.
+\section{Telescope Programs}
+\begin{itemize}[label={}, topsep=0pt, leftmargin=17pt, labelindent=0pt, itemindent=-17pt, itemsep=-3pt]
+\vspace*{-12pt}
+\item \textit{James Webb Space Telescope}\\
+	1 NIRSpec program (9.5 spacecraft hours, Cycle 4)
+\item \textit{W.~M. Keck Observatory}, Maunakea HI\\
+	4 HIRES programs (6 half nights, 3 quarter nights)\\
+	1 KPF program (3 half nights)
 \end{itemize}
 
 \section{Publications}
-%\begin{etaremune}[topsep=0pt, leftmargin=17pt] 
-%\vspace*{-12pt}
-%\input publications.tex
-%\end{etaremune}
 \nocite{*}
 \printbibliography[heading=none]
 
@@ -231,54 +278,96 @@ I am a planetary scientist and astronomer researching planetary atmospheres and 
 \item \textit{Astronomy \& Astrophysics}: 1 manuscript
 \end{itemize}
 
-\section{PI Telescope Programs\protect\footnote{\label{note1}W.~M. Keck Observatory programs through administrative PI Katherine de Kleer, California Institute of Technology.}}
-\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-3pt]
-\vspace*{-12pt}
-\item \textit{James Webb Space Telescope}---1 NIRSpec program (9.5 spacecraft hours, Cycle 4)
-\item \textit{W.~M. Keck Observatory}, Maunakea HI---4 HIRES programs (6 half nights, 3 quarter nights)
-\end{itemize}
-
 \section{Seminars}
 \begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
 \vspace*{-12pt}
 \item \textit{Space Physics Seminar} (invited), UCLA \hfill{Oct.~2025}
-\item \textit{DIX Planetary Science Seminar}, Caltech \hfill{Apr.~2025}
-\item \textit{DIX Planetary Science Seminar}, Caltech \hfill{May~2024}
-\item \textit{DIX Planetary Science Seminar}, Caltech \hfill{May~2023}
+\item \textit{Dix Planetary Science Seminar}, Caltech \hfill{Apr.~2025}
+\item \textit{Dix Planetary Science Seminar}, Caltech \hfill{May~2024}
+\item \textit{Dix Planetary Science Seminar}, Caltech \hfill{May~2023}
 \end{itemize}
 
-\section{Presentations}
-\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
-\vspace*{-12pt}
-\input presentations.tex
-\end{itemize}
+\section{Conference Presentations}
+\begin{xltabular}{\linewidth}[t]{@{}Lr@{}}
+ & \\[-32.4pt]
+\presentation{``Io’s Optical Aurora in Eclipse''}{Apr.~2026}{The Next Generation of Io Science Workshop, Baltimore MD}\\
+\presentation{``Four (Mars) Years of NO Nightglow Limb Scans''}{Sep.~2025}{{Mars Atmosphere and Volatile Evolution (MAVEN) Imaging Ultraviolet Spectrograph (IUVS) Team Meeting}, Virtual}\\
+\presentation{``New Optical Aurora Detections at Io and Implications for Interactions with the Jovian Plasma Environment''}{Sep.~2025}{{European Planetary Science Congress (EPSC)/57th American Astronomical Society (AAS) Division for Planetary Sciences (DPS) Joint Meeting}, Helsinki, Finland}\\
+\presentation{``Electron Properties in Io's Ionosphere Derived from Optical Aurora Observations''}{Oct.~2024}{{56th AAS DPS Meeting}, Boise ID}\\
+\presentation{``Local Electron Properties in Jupiter's Magnetosphere from Optical Aurora Observations of Io and Ganymede''}{Jul.~2024}{{Magnetospheres of the Outer Planets (MOP) Meeting}, Minneapolis MN}\\
+\presentation{``Short-Timescale Variability of Ganymede's Optical Aurora''}{Oct.~2023}{{55th AAS DPS Meeting}, San Antonio, TX}\\
+\presentation{``Discovery of New Oxygen Aurora on Europa, Ganymede and Callisto''}{Oct.~2022}{{54th AAS DPS Meeting}, London, Ontario, Canada}\\
+\presentation{``Even Newer Nitric Oxide Nightglow Results''}{Oct.~2021}{{MAVEN/IUVS Team Meeting}, Virtual}\\
+\presentation{``New Nitric Oxide Nightglow Results''}{Oct.~2021}{{MAVEN Project Science Group (PSG) Meeting}, Virtual}\\
+\presentation{``Detecting and Locating Discrete Aurora with IUVS: Extended Director's Cut''}{Apr.~2021}{{MAVEN/IUVS Team Meeting}, Virtual}\\
+\presentation{``Detecting and Locating Discrete Aurora with IUVS''}{Mar.~2021}{{MAVEN PSG Meeting}, Virtual}\\
+\presentation{``Discrete Aurora 1: Detections''}{Oct.~2020}{{MAVEN/IUVS Team Meeting}, Virtual}\\
+\presentation{``Mars Discrete Aurora: A Comprehensive Survey for Characterization and Analysis by MAVEN/IUVS, Part 1: Detections''}{Oct.~2020}{{MAVEN PSG Meeting}, Virtual}\\
+\presentation{``Discrete Aurora Detections and Results''}{Jul.~2020}{{MAVEN/IUVS Team Meeting}, Virtual}\\
+\presentation{``Recent IUVS Gravity Wave Observations''}{May~2020}{{MAVEN Thursday Science Telecon}, Virtual}\\
+\presentation{``Nitric Oxide Nightglow Limb Scan Study Status Report''}{Mar.~2020}{{MAVEN PSG Meeting}, Virtual}\\
+\presentation{``New Directions with the Study of the Martian Nitric Oxide Nightglow Layer''}{Oct.~2019}{{MAVEN/IUVS Team Meeting}, Boulder CO}\\
+\presentation{``Vertical Variability in the Martian Nitric Oxide Nightglow Layer''}{Apr.~2019}{{MAVEN/IUVS Team Meeting}, College Park MD}\\
+\presentation{``Updates from the Exciting World of Nitric Oxide Nightglow''}{Jan.~2019}{{MAVEN/IUVS Team Meeting}, Tucson AZ}\\
+\presentation{``Nitric Oxide Nightglow Observed by MAVEN/IUVS''}{Oct.~2018}{{50th AAS DPS Meeting}, Knoxville TN}\\
+\presentation{``Nitric Oxide Waves Observed by MAVEN/IUVS''}{Sep.~2018}{{MAVEN PSG Meeting}, Boulder CO}\\
+\presentation{``Microanalysis of Wave-3 Pattern in Martian Nitric Oxide Nightglow''}{Jun.~2018}{{MAVEN/IUVS Team Meeting}, London UK}\\
+\presentation{``Updates from the World of Nitric Oxide Nightglow'}{Oct.~2017}{{MAVEN PSG Meeting}, Tucson AZ}\\
+\presentation{``Mars's Seasonal Mesospheric Transport as Seen Through Nitric Oxide Nightglow''}{Oct.~2017}{{49th AAS DPS Meeting}, Provo UT}\\
+\presentation{``Nitric Oxide Nightglow and Martian Mesospheric Circulation from MAVEN/IUVS Observations and LMD-MGCM Predictions''}{May~2017}{{International Conference on Mars Aeronomy}, Boulder CO}\\
+\presentation{``Tools for Studying Patterns in Martian Nitric Oxide Recombination Nightglow''}{Sep.~2016}{{MAVEN/IUVS Team Meeting}, Boulder CO}\\
+\presentation{``Classic Problems in Geometric Constructions and Their Mathematics''}{Apr.~2006}{{NCTM Annual Conference}, St.~Louis MO}\\
+\presentation{``Geometric Constructions of Kochansky and Archimedes''}{Apr.~2006}{{Mathematical Association of America Meeting}, Grand Junction CO}\\
+\presentation{``Classic Problems in Geometric Constructions and Their Mathematics''}{Sep.~2005}{{CCTM Annual Conference}, Denver CO}\\
+\presentation{``Using Matrix Algebra to Analyze Complex Electrical Circuits''}{Aug.~2005}{{Colorado Science Conference}, Denver CO}\\
+\presentation{``Using Natural Logarithms to Analyze Resistive-Capacitive Circuits''}{Aug.~2005}{{Colorado Science Conference}, Denver CO}\\
+\presentation{``Classic Problems in Geometric Constructions and Their Mathematics''}{Apr.~2005}{{NCTM Annual Conference}, Los Angeles CA}\\
+\presentation{``Classic Problems in Geometric Constructions and Their Mathematics''}{Sep.~2004}{{CCTM Annual Conference}, Denver CO}
+\end{xltabular}
+
+\section{Conference Posters}
+\begin{xltabular}{\linewidth}{@{}Lr@{}}
+ & \\[-32.4pt]
+\presentation{``Five Years of Galilean Satellite Optical Aurora Observations''}{Jul.~2026}{{Magnetospheres of the Outer Planets (MOP) Meeting}, Toulouse, France}\\
+\presentation{``Seasonal and Diurnal Variation in Vertical Profiles of the Martian Nitric Oxide Nightglow Layer''}{Dec.~2021}{{AGU Fall Meeting}, New Orleans LA}\\
+\presentation{``Mars Discrete Aurora: A Comprehensive Survey for Detection \& Characterization by MAVEN/IUVS''}{Dec.~2020}{{AGU Fall Meeting}, Virtual}\\
+\presentation{``Seasonal and Diurnal Variation in Vertical Profiles of the Mars Nitric Oxide UV Nightglow Layer''}{Dec.~2019}{{AGU Fall Meeting}, San Francisco CA}\\
+\presentation{``Seasonal and Diurnal Variation in Vertical Profiles of the Mars Nitric Oxide UV Nightglow Layer''}{Oct.~2019}{{MAVEN Project Science Group (PSG) Meeting}, Boulder CO}\\
+\presentation{``Seasonal and Diurnal Variation in Vertical Profiles of the Mars Nitric Oxide UV Nightglow Layer''}{Sep.~2019}{{EPSC/51st AAS DPS Joint Meeting}, Geneva, Switzerland}\\
+\presentation{``UV Nightglow Emissions Reveal Circulation Patterns and Tides in the Mesosphere''}{Jul.~2019}{{Ninth International Conference on Mars}, Pasadena CA}\\
+\presentation{``Vertical Variability in the Martian Nitric Oxide Nightglow Layer''}{Apr.~2019}{{MAVEN Project Science Group (PSG) Meeting}, College Park MD}\\
+\presentation{``Repeating Wave-3 Pattern in Martian Nitric Oxide Nightglow''}{Mar.~2018}{{MAVEN Project Science Group (PSG) Meeting}, Boulder CO}
+\end{xltabular}
 
 \section{Workshops}
-\begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
-\vspace*{-12pt}
-\item \textit{``Mass Loss from Io's Unique Atmosphere''}, ISSI, Bern, Switzerland \hfill{Sep.~2023}
-\item \textit{JWST Solar System Team ERS Data Reduction Workshop}, Meudon, France \hfill{Oct.~2022}
-\end{itemize}
+\begin{xltabular}{\linewidth}{@{}Lr@{}}
+ & \\[-32.4pt]
+\presentation{``The Next Generation of Io Science Workshop''}{Apr.~2026}{Johns Hopkins Applied Physics Laboratory, Laurel MD}\\
+\presentation{``Mass Loss from Io's Unique Atmosphere''}{Sep.~2023}{International Space Science Institute, Bern, Switzerland}\\
+\presentation{JWST Solar System Team ERS Data Reduction Workshop}{Oct.~2022}{Meudon, France}
+\end{xltabular}
 
 \section{Publicity}
 \begin{itemize}[label={}, topsep=0pt, leftmargin=15pt, labelindent=0pt, itemindent=-15pt, itemsep=-4pt]
 \vspace*{-12pt}
-\item \textit{``Scientists view Ganymede's aurorae dancing during eclipse''} by Theo Nicitopoulos, published August 30, 2024 on Astronomy.com
-\item \textit{``New Auroras Found Glowing in the Skies of Jupiter's Moons''} by Robin George Andrews, published February 16, 2023 in the New York Times
-\item \textit{``NASA's MAVEN Observes Martian Night Sky Pulsing in Ultraviolet Light''}, NASA press release, August 6, 2020; simultaneously released by University of Colorado Boulder
+\item ``\href{https://www.astronomy.com/science/scientists-view-ganymedes-aurorae-dancing-during-eclipse/}{\textit{Scientists view Ganymede's aurorae dancing during eclipse}}'' by Theo Nicitopoulos, published August 30, 2024 on Astronomy.com
+\item ``\href{https://www.nytimes.com/2023/02/16/science/auroras-jupiter-moons.html}{\textit{New Auroras Found Glowing in the Skies of Jupiter's Moons}}'' by Robin George Andrews, published February 16, 2023 in the New York Times
+\item ``\href{https://www.nasa.gov/news-release/nasas-maven-observes-martian-night-sky-pulsing-in-ultraviolet-light/}{\textit{NASA's MAVEN Observes Martian Night Sky Pulsing in Ultraviolet Light}}, NASA press release, August 6, 2020
 \end{itemize}
 
 \section{Teaching Experience}
 \textbf{California Institute of Technology}\\ 
 \textit{Teaching Assistant (TA)} \hfill{Spring Quarters 2023, 2024, 2025}
-\begin{itemize}[nosep, leftmargin=*]
-    \item Graduate teaching assistant for the combined undergraduate/graduate course Ay/Ge~107: Introduction to Astronomical Observation. Included assisting students during in-person observing at Palomar Observatory using optical and near-infrared imagers and spectrographs. Won GPS division award for best TA during the 2024-2025 academic year.
+\begin{itemize}[nosep, leftmargin=21pt]\small
+    \item Graduate teaching assistant for the combined undergraduate/graduate course \textit{Ay/Ge~107: Introduction to Astronomical Observation}.
+    \item Included assisting students during in-person observing at Palomar Observatory using optical and near-infrared imagers and spectrographs.
+    \item Won Caltech Geological and Planetary Sciences division award for best TA during the 2024-2025 academic year.
 \end{itemize}
 \medskip
-\textbf{University of Colorado}\\ 
+\textbf{University of Colorado Boulder}\\ 
 \textit{Learning Assistant (LA)} \hfill{Spring Semester 2016}
-\begin{itemize}[nosep, leftmargin=*]
-    \item Undergraduate teaching assistant for lecture and two laboratory sections of ASTR~1010: Introductory Astronomy 1 (The Solar System) for non-science majors.
+\begin{itemize}[nosep, leftmargin=21pt]\small
+    \item Undergraduate teaching assistant for lecture and two laboratory sections of \textit{ASTR~1010: Introductory Astronomy 1 (The Solar System)} for non-science majors.
 \end{itemize}
 
 \section{Software Proficiencies}
